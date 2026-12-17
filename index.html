@@ -1,0 +1,2361 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpendOptix | Inventory explorer</title>
+<style>
+:root{--ink:#182334;--muted:#586678;--line:#dce2e8;--blue:#1758a5;--bg:#f5f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #88b8ec;outline-offset:2px}header{background:white;border-bottom:1px solid var(--line);padding:17px max(18px,calc((100vw - 1440px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px}header b{font-size:20px;letter-spacing:-.5px}header small{display:block;color:var(--muted)}main{max-width:1440px;margin:auto;padding:20px}h1{font-size:25px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px}p{margin:6px 0 12px}.muted,small{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0}.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filter{position:relative}.filter summary{list-style:none;cursor:pointer;padding:9px 12px;border:1px solid #c4cfda;border-radius:5px;background:white;min-width:110px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filter summary::-webkit-details-marker{display:none}.filter summary:after{content:' ▾';color:var(--muted)}.filter[open] summary{border-color:var(--blue)}.filter .menu{position:absolute;top:42px;left:0;z-index:10;min-width:218px;max-width:300px;max-height:280px;overflow:auto;background:white;border:1px solid var(--line);box-shadow:0 6px 24px #17283920;padding:8px;border-radius:5px}.menu label{display:flex;gap:8px;padding:7px;align-items:flex-start}.menu label:hover{background:#f2f6fb}.selected summary{background:#eaf3ff;color:#164e8d;border-color:#83abd5}.number{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}.number input{width:114px;border:1px solid #c4cfda;border-radius:4px;padding:8px;color:var(--ink)}.btn{padding:9px 14px;border:1px solid #bfcbd7;border-radius:5px;background:white;color:var(--ink);font-weight:600}.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:hover{filter:brightness(.96)}.actions{justify-content:flex-end}.spacer{flex:1}.tag{display:inline-block;border-radius:4px;padding:2px 6px;background:#eef2f6;color:#45566a;font-size:12px;margin:2px 3px 2px 0}.warn{color:#8a4b09;font-size:12px;font-weight:600}.metrics{display:flex;gap:30px;flex-wrap:wrap;margin-bottom:12px}.metrics strong{display:block;font-size:22px;font-weight:650}.metrics span{font-size:12px;color:var(--muted)}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid var(--line);padding:11px 9px;vertical-align:top}th{font-size:12px;background:#f3f6f9;color:#34465a;white-space:nowrap}td{font-variant-numeric:tabular-nums}tbody tr:hover{background:#f6f9fe}td.num,th.num{text-align:right;white-space:nowrap}th button{background:none;border:0;color:inherit;font-weight:700;padding:0;cursor:pointer}.name{color:var(--blue);font-weight:650;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:14px}.bar{display:flex;height:8px;background:#edf0f3;border-radius:4px;overflow:hidden;min-width:130px;margin:6px 0 3px}.bar i{height:100%;display:block}.legend{display:flex;flex-wrap:wrap;gap:11px;font-size:11px;color:var(--muted);margin:8px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.sorts select{max-width:240px;padding:7px;border:1px solid #c4cfda;border-radius:4px;background:white}.notice{background:#fff8e8;border:1px solid #f0dfb8;border-radius:5px;padding:10px 12px;color:#63440e}.empty{text-align:center;padding:35px 12px}.detail{position:fixed;inset:0 0 0 auto;width:min(700px,100%);background:white;box-shadow:-10px 0 40px #12263830;z-index:30;overflow:auto;padding:22px;visibility:hidden;transform:translateX(100%);transition:none}.detail.open{visibility:visible;transform:none}.overlay{position:fixed;inset:0;background:#15223560;z-index:29;display:none}.overlay.open{display:block}.detail .top{position:sticky;top:-22px;background:white;padding:14px 0;z-index:1;border-bottom:1px solid var(--line)}.detail table th,.detail table td{padding:7px;font-size:13px;overflow-wrap:anywhere}.detail table{table-layout:auto}.detail .top{flex-wrap:nowrap}.mini{height:6px;background:#e7ebef;border-radius:3px;overflow:hidden;margin-top:4px}.mini i{display:block;height:100%;background:var(--blue)}.source-list a{overflow-wrap:anywhere;color:var(--blue)}.foot{font-size:12px;color:var(--muted);padding:12px 0}.hidden{display:none!important}#status{min-height:20px;font-size:12px;color:var(--muted)}@media(max-width:680px){main{padding:12px}.panel{padding:12px}.metrics{gap:15px}.metrics strong{font-size:19px}.filter summary{max-width:180px}.filter .menu{position:fixed;top:30%;left:8%;right:8%;max-width:none}.actions{justify-content:flex-start}header b{font-size:17px}}
+</style></head><body>
+<header><div><b>SpendOptix · Inventory explorer</b><small>Indian digital media · planning sandbox</small></div><button class="btn" id="auditBtn">Data quality & methodology</button></header>
+<main><h1>Discover inventory</h1><p class="muted">Find relevant properties, compare indicative rates and inspect how reach was estimated.</p>
+<section class="panel"><div class="line"><h2>Inventory filters</h2><div class="spacer"></div><button class="btn" id="preset">Load assignment test brief</button></div><div class="filters" id="inventory"></div><div class="line" style="margin-bottom:14px"><label class="number">Floor CPM min (₹)<input id="floorMin" type="number" min="0" placeholder="Any"></label><label class="number">Floor CPM max (₹)<input id="floorMax" type="number" min="0" placeholder="Any"></label><label class="number">Rate card CPM below (₹)<input id="cpmMax" type="number" min="0" placeholder="Any"></label><small>Floor is estimated; rate card CPM is from the sample. “Below” is exclusive.</small></div><h2>Audience filters</h2><div class="filters" id="audience"></div><div class="line actions"><span id="status" role="status"></span><div class="spacer"></div><button class="btn" id="clear">Clear all</button><button class="btn primary" id="apply">Apply filters</button></div><div id="active" aria-live="polite"></div></section>
+<section class="panel"><div class="metrics" id="metrics"></div><p class="muted" id="summary"></p><div class="line sorts"><label>Sort by <select id="sort"></select></label><button id="direction" class="btn">↓ Descending</button><label><input type="checkbox" id="shortOnly"> Shortlist only (<span id="shortCount">0</span>)</label><div class="spacer"></div><label class="number">Budget per property (₹)<input type="number" id="budget" min="0" placeholder="Optional"></label><button class="btn" id="export">Export current CSV</button></div><div id="legend" class="legend"></div><div class="tablewrap" id="result" aria-live="polite"></div></section>
+<p class="foot">Planning estimates only. Reach is modeled from sample MAU, not unique people across publishers, available impressions, or guaranteed ad exposure. Source and confidence are available for every property. Language/category/affinity are eligibility tags, not measured audience shares.</p></main>
+<div class="overlay" id="overlay"></div><aside class="detail" id="drawer" role="dialog" aria-modal="true" aria-label="Property details" inert><div class="top line"><h2 id="drawerTitle" style="margin:0"></h2><div class="spacer"></div><button class="btn" id="close">Close ✕</button></div><div id="drawerBody"></div></aside>
+<script>/* DATA_START */
+const DATA = {
+  "properties": [
+    {
+      "id": 1,
+      "name": "JioHotstar",
+      "raw": [
+        {
+          "property_name": "JioHotstar",
+          "type": "OTT",
+          "cpm_inr": 155,
+          "monthly_users": 350000000,
+          "row": 1
+        },
+        {
+          "property_name": "JioHotstar",
+          "type": "CTV",
+          "cpm_inr": 220,
+          "monthly_users": 35000000,
+          "row": 12
+        }
+      ],
+      "offers": [
+        {
+          "row": 1,
+          "environment": "OTT",
+          "platform": [
+            "Android",
+            "iOS",
+            "Web"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 155,
+          "floor": 124,
+          "mau": 350000000,
+          "outlier": false,
+          "premium": true
+        },
+        {
+          "row": 12,
+          "environment": "CTV",
+          "platform": [
+            "CTV/Smart TV"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 220,
+          "floor": 176,
+          "mau": 35000000,
+          "outlier": false,
+          "premium": true
+        }
+      ],
+      "india": 350000000,
+      "language": [
+        "Hindi",
+        "English",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "Bengali",
+        "Marathi"
+      ],
+      "category": [
+        "Sports",
+        "Entertainment",
+        "Kids",
+        "Regional"
+      ],
+      "affinity": [
+        "Cricket fans",
+        "Movie buffs",
+        "Young parents",
+        "Young professionals"
+      ],
+      "gender": [
+        56,
+        41,
+        3
+      ],
+      "age": [
+        25,
+        34,
+        21,
+        13,
+        7
+      ],
+      "income": [
+        12,
+        22,
+        31,
+        23,
+        12
+      ],
+      "metro": 29,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": true,
+      "reason": "Broad sports and entertainment; sports tilts male, mixed serial and film audiences balance it. Large nationwide reach warrants a lower metro concentration than CTV-only services.",
+      "sources": [
+        [
+          "Reliance FY26 media overview",
+          "https://www.ril.com/ar2025-26/media-and-entertainment.html"
+        ],
+        [
+          "JioStar CTV playbook",
+          "https://www.jiostar.com/news/jiostar-launches-connected-tv-playbook-to-decode-indias-premium-living-room-audiences/"
+        ],
+        [
+          "Language comparison",
+          "https://www.ndtv.co.in/compare/jiohotstar-vs-zee5/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "350M sample OTT and 35M CTV retained; FY26 reported average 451M MAU is a different period/scope, not a direct replacement.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 2,
+      "name": "DramaBox",
+      "raw": [
+        {
+          "property_name": "DramaBox - Stream Drama Shorts",
+          "type": "OTT",
+          "cpm_inr": 155,
+          "monthly_users": 7350000,
+          "row": 2
+        }
+      ],
+      "offers": [
+        {
+          "row": 2,
+          "environment": "OTT",
+          "platform": [
+            "Android",
+            "iOS"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 155,
+          "floor": 124,
+          "mau": 7350000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 7350000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Entertainment"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Short drama viewers"
+      ],
+      "gender": [
+        37,
+        58,
+        5
+      ],
+      "age": [
+        38,
+        38,
+        15,
+        6,
+        3
+      ],
+      "income": [
+        7,
+        16,
+        30,
+        28,
+        19
+      ],
+      "metro": 34,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": false,
+      "reason": "Mobile short-form scripted drama suggests younger adults and a female tilt. English is a tentative content/subtitle proxy; Hindi catalogue not verified.",
+      "sources": [
+        [
+          "India Play listing",
+          "https://play.google.com/store/apps/details?hl=en_IN&id=com.storymatrix.drama"
+        ]
+      ],
+      "quality": "Low",
+      "note": "India storefront exists; India MAU and ad buying access unverified.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 3,
+      "name": "Aaj Tak",
+      "raw": [
+        {
+          "property_name": "Hindi News:Aaj Tak Live TV App",
+          "type": "OTT",
+          "cpm_inr": 110,
+          "monthly_users": 15000000,
+          "row": 3
+        },
+        {
+          "property_name": "aajtak.in",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 70000000,
+          "row": 30
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "environment": "App",
+          "platform": [
+            "Android"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 110,
+          "floor": 88,
+          "mau": 15000000,
+          "outlier": true,
+          "premium": false
+        },
+        {
+          "row": 30,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 70000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 70000000,
+      "language": [
+        "Hindi"
+      ],
+      "category": [
+        "News",
+        "Sports"
+      ],
+      "affinity": [
+        "News followers",
+        "Cricket fans"
+      ],
+      "gender": [
+        62,
+        35,
+        3
+      ],
+      "age": [
+        18,
+        30,
+        25,
+        17,
+        10
+      ],
+      "income": [
+        7,
+        17,
+        30,
+        29,
+        17
+      ],
+      "metro": 23,
+      "city": [
+        20,
+        34,
+        8,
+        6,
+        5,
+        9,
+        9,
+        9
+      ],
+      "premium": false,
+      "reason": "Hindi mass-market live news and web readership suggest broader age and income, with more north Indian metro concentration.",
+      "sources": [
+        [
+          "Exact app listing",
+          "https://play.google.com/store/apps/details?id=in.AajTak.headlines"
+        ],
+        [
+          "Hindi website",
+          "https://www.aajtak.in/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "Reclassified app from OTT; web/app MAU not summed; max 70M. Separate offer rates preserved.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 4,
+      "name": "ZEE5",
+      "raw": [
+        {
+          "property_name": "ZEE5: Movies, TV Shows, Series",
+          "type": "OTT",
+          "cpm_inr": 180,
+          "monthly_users": 79000000,
+          "row": 4
+        },
+        {
+          "property_name": "ZEE5: Movies, TV Shows, Series",
+          "type": "CTV",
+          "cpm_inr": 235,
+          "monthly_users": 7500000,
+          "row": 19
+        }
+      ],
+      "offers": [
+        {
+          "row": 4,
+          "environment": "OTT",
+          "platform": [
+            "Android",
+            "iOS",
+            "Web"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 180,
+          "floor": 144,
+          "mau": 79000000,
+          "outlier": false,
+          "premium": true
+        },
+        {
+          "row": 19,
+          "environment": "CTV",
+          "platform": [
+            "CTV/Smart TV"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 235,
+          "floor": 188,
+          "mau": 7500000,
+          "outlier": false,
+          "premium": true
+        }
+      ],
+      "india": 79000000,
+      "language": [
+        "Hindi",
+        "English",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "Bengali",
+        "Marathi",
+        "Gujarati",
+        "Punjabi",
+        "Odia",
+        "Bhojpuri"
+      ],
+      "category": [
+        "Entertainment",
+        "Regional",
+        "Kids"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Young parents",
+        "Regional viewers"
+      ],
+      "gender": [
+        44,
+        53,
+        3
+      ],
+      "age": [
+        22,
+        34,
+        23,
+        14,
+        7
+      ],
+      "income": [
+        11,
+        23,
+        32,
+        23,
+        11
+      ],
+      "metro": 30,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": true,
+      "reason": "Serials, films and regional content suggest a slightly female-skewed broad adult audience.",
+      "sources": [
+        [
+          "ZEE5 India language plans",
+          "https://helpcenter.zee5.com/portal/en/kb/articles/premium-subscription-plans-12-5-2023"
+        ],
+        [
+          "ZEE5 platform",
+          "https://www.zee5.com/"
+        ],
+        [
+          "Language comparison",
+          "https://www.ndtv.co.in/compare/jiohotstar-vs-zee5/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "79M OTT and 7.5M CTV retained as separate offers; total is max, not sum.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 5,
+      "name": "Viki",
+      "raw": [
+        {
+          "property_name": "Viki: Asian Dramas & Movies",
+          "type": "OTT",
+          "cpm_inr": 180,
+          "monthly_users": 800000,
+          "row": 5
+        }
+      ],
+      "offers": [
+        {
+          "row": 5,
+          "environment": "OTT",
+          "platform": [
+            "Android",
+            "iOS",
+            "Web"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 180,
+          "floor": 144,
+          "mau": 800000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 800000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Entertainment"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Short drama viewers",
+        "Young professionals"
+      ],
+      "gender": [
+        28,
+        67,
+        5
+      ],
+      "age": [
+        43,
+        36,
+        13,
+        5,
+        3
+      ],
+      "income": [
+        13,
+        27,
+        32,
+        18,
+        10
+      ],
+      "metro": 47,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": false,
+      "reason": "Asian dramas with English subtitles suggest younger, urban fandom; female skew is a hypothesis, not measured. English means subtitle availability, not English audio.",
+      "sources": [
+        [
+          "India availability",
+          "https://support.viki.com/hc/en-us/articles/12094271912211-What-regions-countries-are-Viki-available-in"
+        ],
+        [
+          "Subtitle limitations",
+          "https://support.viki.com/hc/en-us/articles/115012562767-Why-Do-Some-Shows-Have-English-Subtitles-Only"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "India is explicitly supported; advertising access and English audio not verified.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 6,
+      "name": "JioTV+",
+      "raw": [
+        {
+          "property_name": "JioTV+: LiveTV & OTTs",
+          "type": "OTT",
+          "cpm_inr": 155,
+          "monthly_users": 18000000,
+          "row": 6
+        },
+        {
+          "property_name": "Jiotv+",
+          "type": "CTV",
+          "cpm_inr": 165,
+          "monthly_users": 18000000,
+          "row": 13
+        }
+      ],
+      "offers": [
+        {
+          "row": 13,
+          "environment": "CTV",
+          "platform": [
+            "CTV/Smart TV"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 165,
+          "floor": 132,
+          "mau": 18000000,
+          "outlier": true,
+          "premium": false
+        }
+      ],
+      "india": 18000000,
+      "language": [
+        "Hindi",
+        "English",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "Bengali",
+        "Marathi"
+      ],
+      "category": [
+        "Entertainment",
+        "Sports",
+        "News",
+        "Kids",
+        "Regional"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Cricket fans",
+        "Young parents",
+        "News followers"
+      ],
+      "gender": [
+        53,
+        42,
+        5
+      ],
+      "age": [
+        17,
+        30,
+        27,
+        17,
+        9
+      ],
+      "income": [
+        20,
+        31,
+        29,
+        15,
+        5
+      ],
+      "metro": 44,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": false,
+      "reason": "TV-only broadband aggregator suggests household viewing and higher income; partner inventory is not necessarily separately purchasable.",
+      "sources": [
+        [
+          "JioTV+ official",
+          "https://www.jio.com/jiohome/services/jiotvplus/"
+        ],
+        [
+          "Device FAQ",
+          "https://www.jio.com/help/faq/jiofiber/set-top-box/ott-apps/can-i-use-jiotv-on-other-devices-also/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "Both rows have 18M; official TV-only scope. Keep CTV-specific ₹165, suppress conflicting ₹155 OTT offer. Verify resale rights before booking.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 7,
+      "name": "Sun NXT",
+      "raw": [
+        {
+          "property_name": "Sun NXT - Live TV & Movies",
+          "type": "OTT",
+          "cpm_inr": 245,
+          "monthly_users": 12500000,
+          "row": 7
+        }
+      ],
+      "offers": [
+        {
+          "row": 7,
+          "environment": "OTT",
+          "platform": [
+            "Android",
+            "iOS",
+            "Web"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 245,
+          "floor": 196,
+          "mau": 12500000,
+          "outlier": true,
+          "premium": true
+        }
+      ],
+      "india": 12500000,
+      "language": [
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "Bengali",
+        "Marathi",
+        "Hindi"
+      ],
+      "category": [
+        "Entertainment",
+        "Regional",
+        "Kids",
+        "Music",
+        "News"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Regional viewers",
+        "Young parents"
+      ],
+      "gender": [
+        43,
+        54,
+        3
+      ],
+      "age": [
+        18,
+        29,
+        25,
+        18,
+        10
+      ],
+      "income": [
+        8,
+        19,
+        32,
+        27,
+        14
+      ],
+      "metro": 32,
+      "city": [
+        13,
+        9,
+        19,
+        20,
+        24,
+        6,
+        5,
+        4
+      ],
+      "premium": true,
+      "reason": "Southern-language serials, movies and music suggest stronger southern metro concentration and older family viewing.",
+      "sources": [
+        [
+          "Sun TV digital platform",
+          "https://www.sun.in/digital-platform.aspx"
+        ],
+        [
+          "India app listing",
+          "https://apps.apple.com/in/app/sun-nxt-live-tv-movies/id1217563729"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "₹245 is a high OTT outlier; retain the sample rate, request quote. CTV is supported by publisher but no separate priced CTV row; not offered as CTV inventory.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 8,
+      "name": "Plex",
+      "raw": [
+        {
+          "property_name": "Plex: Find Movies & TV Shows",
+          "type": "OTT",
+          "cpm_inr": 265,
+          "monthly_users": 200000,
+          "row": 8
+        }
+      ],
+      "offers": [
+        {
+          "row": 8,
+          "environment": "OTT",
+          "platform": [
+            "Android",
+            "iOS",
+            "Web"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 265,
+          "floor": 212,
+          "mau": 200000,
+          "outlier": true,
+          "premium": false
+        }
+      ],
+      "india": 200000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Entertainment"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Young professionals"
+      ],
+      "gender": [
+        65,
+        30,
+        5
+      ],
+      "age": [
+        23,
+        37,
+        24,
+        11,
+        5
+      ],
+      "income": [
+        18,
+        30,
+        31,
+        15,
+        6
+      ],
+      "metro": 49,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": false,
+      "reason": "English-oriented streaming and media server utility suggest tech-savvy urban viewers; MAU may include non-ad-supported personal media use.",
+      "sources": [
+        [
+          "Plex free streaming FAQ",
+          "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+        ],
+        [
+          "India availability context",
+          "https://gadgetsnow.indiatimes.com/faqs/free-streaming-apps-in-india-for-movies-web-series-and-live-tv-in-2026-and-what-you-still-pay-for/articleshow/136558531.cms"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "₹265 high OTT outlier; retain flagged, validate quote and ad-supported reach.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 9,
+      "name": "Soda Reels",
+      "raw": [
+        {
+          "property_name": "Soda Reels - Drama & show",
+          "type": "OTT",
+          "cpm_inr": 110,
+          "monthly_users": 150000,
+          "row": 9
+        }
+      ],
+      "offers": [
+        {
+          "row": 9,
+          "environment": "OTT",
+          "platform": [
+            "Android"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 110,
+          "floor": 88,
+          "mau": 150000,
+          "outlier": true,
+          "premium": false
+        }
+      ],
+      "india": 150000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Entertainment"
+      ],
+      "affinity": [
+        "Short drama viewers",
+        "Movie buffs"
+      ],
+      "gender": [
+        34,
+        60,
+        6
+      ],
+      "age": [
+        40,
+        37,
+        14,
+        6,
+        3
+      ],
+      "income": [
+        6,
+        15,
+        30,
+        30,
+        19
+      ],
+      "metro": 30,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": false,
+      "reason": "Short mobile drama suggests younger viewers; English is tentative, no verified Indian audio catalogue.",
+      "sources": [
+        [
+          "Exact India Play listing",
+          "https://play.google.com/store/apps/details?hl=en_IN&id=com.sodareels.drama.short"
+        ]
+      ],
+      "quality": "Low",
+      "note": "India storefront only; Indian ad inventory and audience need confirmation.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 10,
+      "name": "Fun Drama",
+      "raw": [
+        {
+          "property_name": "Fun Drama - Watch Short Dramas",
+          "type": "OTT",
+          "cpm_inr": 155,
+          "monthly_users": 50000,
+          "row": 10
+        }
+      ],
+      "offers": [
+        {
+          "row": 10,
+          "environment": "OTT",
+          "platform": [
+            "Android"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 155,
+          "floor": 124,
+          "mau": 50000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 50000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Entertainment"
+      ],
+      "affinity": [
+        "Short drama viewers",
+        "Movie buffs"
+      ],
+      "gender": [
+        39,
+        55,
+        6
+      ],
+      "age": [
+        42,
+        35,
+        14,
+        6,
+        3
+      ],
+      "income": [
+        6,
+        14,
+        29,
+        31,
+        20
+      ],
+      "metro": 28,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": false,
+      "reason": "Small short-drama app; young mobile-first audience is a low-confidence assumption. English content/subtitle proxy only.",
+      "sources": [
+        [
+          "India Play listing",
+          "https://play.google.com/store/apps/details?hl=en_IN&id=com.hifun.drama.video"
+        ]
+      ],
+      "quality": "Low",
+      "note": "India storefront only; confirm India delivery.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 11,
+      "name": "Coolita Channel",
+      "raw": [
+        {
+          "property_name": "Coolita Channel",
+          "type": "CTV",
+          "cpm_inr": 205,
+          "monthly_users": 2000000,
+          "row": 11
+        }
+      ],
+      "offers": [
+        {
+          "row": 11,
+          "environment": "CTV",
+          "platform": [
+            "CTV/Smart TV"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 205,
+          "floor": 164,
+          "mau": 2000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 2000000,
+      "language": [
+        "Hindi",
+        "English"
+      ],
+      "category": [
+        "Entertainment",
+        "Gaming",
+        "Lifestyle"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Gamers",
+        "Young parents"
+      ],
+      "gender": [
+        54,
+        40,
+        6
+      ],
+      "age": [
+        20,
+        30,
+        26,
+        16,
+        8
+      ],
+      "income": [
+        14,
+        26,
+        31,
+        20,
+        9
+      ],
+      "metro": 38,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": false,
+      "reason": "Indian FAST distribution exists on Coolita; budget smart TVs suggest less premium income than flagship CTV brands.",
+      "sources": [
+        [
+          "QYOU India distribution announcement",
+          "https://www.prnewswire.com/news-releases/qyou-indias-qplay-expands-connected-tv-distribution-via-global-partnership-with-coolita-301968250.html"
+        ]
+      ],
+      "quality": "Low",
+      "note": "Evidence supports Coolita ecosystem, not exact Channel SKU; conditional inventory.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 12,
+      "name": "Xiaomi TV+",
+      "raw": [
+        {
+          "property_name": "Xiaomi TV+: Watch Live TV",
+          "type": "CTV",
+          "cpm_inr": 245,
+          "monthly_users": 5846400,
+          "row": 17
+        }
+      ],
+      "offers": [
+        {
+          "row": 17,
+          "environment": "CTV",
+          "platform": [
+            "CTV/Smart TV"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 245,
+          "floor": 196,
+          "mau": 5846400,
+          "outlier": false,
+          "premium": true
+        }
+      ],
+      "india": 5846400,
+      "language": [
+        "Hindi",
+        "English"
+      ],
+      "category": [
+        "Entertainment",
+        "News",
+        "Sports",
+        "Music"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "News followers",
+        "Young parents"
+      ],
+      "gender": [
+        55,
+        40,
+        5
+      ],
+      "age": [
+        20,
+        32,
+        25,
+        15,
+        8
+      ],
+      "income": [
+        17,
+        28,
+        32,
+        17,
+        6
+      ],
+      "metro": 41,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": true,
+      "reason": "Manufacturer FAST service on smart TVs; broad household viewing and moderately urban ownership. Language tags inferred from India channel mix.",
+      "sources": [
+        [
+          "Xiaomi India FAST FAQ",
+          "https://www.mi.com/in/product/xiaomi-smart-tv-x-series-2024-edition/faq/"
+        ],
+        [
+          "India Play listing",
+          "https://play.google.com/store/apps/details?hl=en_IN&id=com.mitv.tvhome.mitvplus"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "Premium proxy: curated manufacturer FAST, not proof of specific placement quality.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 13,
+      "name": "Samsung TV Plus",
+      "raw": [
+        {
+          "property_name": "SAMSUNG TV PLUS",
+          "type": "CTV",
+          "cpm_inr": 330,
+          "monthly_users": 8000000,
+          "row": 18
+        }
+      ],
+      "offers": [
+        {
+          "row": 18,
+          "environment": "CTV",
+          "platform": [
+            "CTV/Smart TV"
+          ],
+          "media": [
+            "Video"
+          ],
+          "cpm": 330,
+          "floor": 264,
+          "mau": 8000000,
+          "outlier": true,
+          "premium": true
+        }
+      ],
+      "india": 8000000,
+      "language": [
+        "Hindi",
+        "English"
+      ],
+      "category": [
+        "Entertainment",
+        "News",
+        "Kids",
+        "Sports"
+      ],
+      "affinity": [
+        "Movie buffs",
+        "Young parents",
+        "News followers"
+      ],
+      "gender": [
+        51,
+        44,
+        5
+      ],
+      "age": [
+        16,
+        29,
+        28,
+        18,
+        9
+      ],
+      "income": [
+        26,
+        34,
+        25,
+        11,
+        4
+      ],
+      "metro": 51,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": true,
+      "reason": "Branded smart TV households and curated FAST channels suggest stronger affluent and metro skew.",
+      "sources": [
+        [
+          "Samsung India FAST channels",
+          "https://news.samsung.com/in/samsung-tv-plus-india-launches-five-exclusive-fast-channels-from-warner-bros-television"
+        ],
+        [
+          "Samsung India channel guide",
+          "https://www.samsung.com/in/tvs/smart-tv/samsung-tv-plus/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "₹330 is a high CTV outlier. Retained and prominently flagged, excluded by the test brief CPM cap.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 14,
+      "name": "Moneycontrol",
+      "raw": [
+        {
+          "property_name": "moneycontrol.com",
+          "type": "Web",
+          "cpm_inr": 85,
+          "monthly_users": 44860000,
+          "row": 21
+        }
+      ],
+      "offers": [
+        {
+          "row": 21,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 85,
+          "floor": 68,
+          "mau": 44860000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 44860000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Finance",
+        "News"
+      ],
+      "affinity": [
+        "Investors",
+        "Young professionals",
+        "Auto intenders"
+      ],
+      "gender": [
+        76,
+        21,
+        3
+      ],
+      "age": [
+        15,
+        36,
+        29,
+        14,
+        6
+      ],
+      "income": [
+        25,
+        31,
+        27,
+        12,
+        5
+      ],
+      "metro": 48,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": false,
+      "reason": "Markets and investing focus suggests employed adults, affluent households and urban readership; Hindi subdomain not included in this source row.",
+      "sources": [
+        [
+          "Moneycontrol video shows",
+          "https://www.moneycontrol.com/video-shows/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 15,
+      "name": "NewsBytes",
+      "raw": [
+        {
+          "property_name": "newsbytesapp.com",
+          "type": "Web",
+          "cpm_inr": 80,
+          "monthly_users": 15000000,
+          "row": 22
+        }
+      ],
+      "offers": [
+        {
+          "row": 22,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display"
+          ],
+          "cpm": 80,
+          "floor": 64,
+          "mau": 15000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 15000000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "News",
+        "Entertainment",
+        "Sports",
+        "Lifestyle"
+      ],
+      "affinity": [
+        "News followers",
+        "Young professionals",
+        "Tech enthusiasts"
+      ],
+      "gender": [
+        57,
+        39,
+        4
+      ],
+      "age": [
+        31,
+        37,
+        19,
+        9,
+        4
+      ],
+      "income": [
+        13,
+        25,
+        32,
+        20,
+        10
+      ],
+      "metro": 43,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": false,
+      "reason": "English digital-first explainers suggest younger mobile readers. Display assumed; video ad format not verified.",
+      "sources": [
+        [
+          "Publisher website",
+          "https://www.newsbytesapp.com/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 16,
+      "name": "Cricbuzz",
+      "raw": [
+        {
+          "property_name": "cricbuzz.com",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 60000000,
+          "row": 23
+        }
+      ],
+      "offers": [
+        {
+          "row": 23,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 60000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 60000000,
+      "language": [
+        "Hindi",
+        "English"
+      ],
+      "category": [
+        "Sports"
+      ],
+      "affinity": [
+        "Cricket fans",
+        "Young professionals"
+      ],
+      "gender": [
+        78,
+        19,
+        3
+      ],
+      "age": [
+        31,
+        36,
+        20,
+        9,
+        4
+      ],
+      "income": [
+        9,
+        21,
+        32,
+        25,
+        13
+      ],
+      "metro": 27,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": false,
+      "reason": "Cricket scores and editorial video suggest younger, male-skewed nationwide fans.",
+      "sources": [
+        [
+          "Cricbuzz video categories",
+          "https://www.cricbuzz.com/cricket-videos/categories"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 17,
+      "name": "Navbharat Times",
+      "raw": [
+        {
+          "property_name": "navbharattimes.indiatimes.com",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 40000000,
+          "row": 24
+        }
+      ],
+      "offers": [
+        {
+          "row": 24,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 40000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 40000000,
+      "language": [
+        "Hindi"
+      ],
+      "category": [
+        "News",
+        "Lifestyle",
+        "Entertainment"
+      ],
+      "affinity": [
+        "News followers",
+        "Auto intenders",
+        "Young parents"
+      ],
+      "gender": [
+        59,
+        37,
+        4
+      ],
+      "age": [
+        20,
+        31,
+        25,
+        15,
+        9
+      ],
+      "income": [
+        8,
+        19,
+        31,
+        27,
+        15
+      ],
+      "metro": 32,
+      "city": [
+        20,
+        34,
+        8,
+        6,
+        5,
+        9,
+        9,
+        9
+      ],
+      "premium": false,
+      "reason": "Hindi city and national news; Delhi and northern markets get higher relative weights.",
+      "sources": [
+        [
+          "Publisher website",
+          "https://navbharattimes.indiatimes.com/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 18,
+      "name": "Learn CBSE",
+      "raw": [
+        {
+          "property_name": "learncbse.in",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 10000000,
+          "row": 25
+        }
+      ],
+      "offers": [
+        {
+          "row": 25,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 10000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 10000000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "Education"
+      ],
+      "affinity": [
+        "Students",
+        "Young parents",
+        "Education seekers"
+      ],
+      "gender": [
+        47,
+        48,
+        5
+      ],
+      "age": [
+        58,
+        19,
+        13,
+        7,
+        3
+      ],
+      "income": [
+        7,
+        18,
+        32,
+        28,
+        15
+      ],
+      "metro": 25,
+      "city": [
+        21,
+        22,
+        13,
+        10,
+        10,
+        8,
+        9,
+        7
+      ],
+      "premium": false,
+      "reason": "School study resources imply students and parents. Adult-only modeled age bands cannot represent under-18 users; particularly uncertain here.",
+      "sources": [
+        [
+          "Publisher website (reference, not independently verified)",
+          "https://www.learncbse.in/"
+        ]
+      ],
+      "quality": "Low",
+      "note": "Do not treat modeled 18–24 share as measured adult reach; minor share unavailable.",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 19,
+      "name": "Hindustan Times",
+      "raw": [
+        {
+          "property_name": "hindustantimes.com",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 60000000,
+          "row": 26
+        }
+      ],
+      "offers": [
+        {
+          "row": 26,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 60000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 60000000,
+      "language": [
+        "English"
+      ],
+      "category": [
+        "News",
+        "Lifestyle",
+        "Entertainment"
+      ],
+      "affinity": [
+        "News followers",
+        "Young professionals",
+        "Auto intenders"
+      ],
+      "gender": [
+        58,
+        39,
+        3
+      ],
+      "age": [
+        23,
+        34,
+        24,
+        13,
+        6
+      ],
+      "income": [
+        17,
+        28,
+        31,
+        17,
+        7
+      ],
+      "metro": 42,
+      "city": [
+        23,
+        22,
+        18,
+        10,
+        8,
+        9,
+        5,
+        5
+      ],
+      "premium": false,
+      "reason": "English general news and lifestyle sections suggest metro professionals and relatively affluent readership.",
+      "sources": [
+        [
+          "HT videos",
+          "https://www.hindustantimes.com/videos"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 20,
+      "name": "Live Hindustan",
+      "raw": [
+        {
+          "property_name": "livehindustan.com",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 45000000,
+          "row": 27
+        }
+      ],
+      "offers": [
+        {
+          "row": 27,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 45000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 45000000,
+      "language": [
+        "Hindi"
+      ],
+      "category": [
+        "News",
+        "Regional",
+        "Lifestyle"
+      ],
+      "affinity": [
+        "News followers",
+        "Young parents"
+      ],
+      "gender": [
+        61,
+        35,
+        4
+      ],
+      "age": [
+        20,
+        29,
+        25,
+        17,
+        9
+      ],
+      "income": [
+        6,
+        16,
+        30,
+        30,
+        18
+      ],
+      "metro": 20,
+      "city": [
+        20,
+        34,
+        8,
+        6,
+        5,
+        9,
+        9,
+        9
+      ],
+      "premium": false,
+      "reason": "Hindi regional news suggests stronger smaller-town reach and broad adult age mix.",
+      "sources": [
+        [
+          "Publisher website",
+          "https://www.livehindustan.com/"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 21,
+      "name": "Dainik Jagran",
+      "raw": [
+        {
+          "property_name": "jagran.com",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 50000000,
+          "row": 28
+        }
+      ],
+      "offers": [
+        {
+          "row": 28,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display",
+            "Video"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 50000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 50000000,
+      "language": [
+        "Hindi"
+      ],
+      "category": [
+        "News",
+        "Regional",
+        "Lifestyle"
+      ],
+      "affinity": [
+        "News followers",
+        "Auto intenders",
+        "Young parents"
+      ],
+      "gender": [
+        63,
+        34,
+        3
+      ],
+      "age": [
+        18,
+        29,
+        26,
+        17,
+        10
+      ],
+      "income": [
+        7,
+        17,
+        30,
+        29,
+        17
+      ],
+      "metro": 22,
+      "city": [
+        20,
+        34,
+        8,
+        6,
+        5,
+        9,
+        9,
+        9
+      ],
+      "premium": false,
+      "reason": "Hindi regional editions and news videos suggest broad mass-market audience with northern concentration.",
+      "sources": [
+        [
+          "Jagran videos",
+          "https://www.jagran.com/videos.html"
+        ]
+      ],
+      "quality": "Medium",
+      "note": "",
+      "geo_note": "National availability; metro weights are a planning proxy."
+    },
+    {
+      "id": 22,
+      "name": "Eenadu",
+      "raw": [
+        {
+          "property_name": "eenadu.net",
+          "type": "Web",
+          "cpm_inr": 70,
+          "monthly_users": 20000000,
+          "row": 29
+        }
+      ],
+      "offers": [
+        {
+          "row": 29,
+          "environment": "Web/mWeb",
+          "platform": [
+            "Web"
+          ],
+          "media": [
+            "Display"
+          ],
+          "cpm": 70,
+          "floor": 56,
+          "mau": 20000000,
+          "outlier": false,
+          "premium": false
+        }
+      ],
+      "india": 20000000,
+      "language": [
+        "Telugu"
+      ],
+      "category": [
+        "News",
+        "Regional"
+      ],
+      "affinity": [
+        "News followers",
+        "Regional viewers",
+        "Young parents"
+      ],
+      "gender": [
+        60,
+        36,
+        4
+      ],
+      "age": [
+        17,
+        28,
+        27,
+        18,
+        10
+      ],
+      "income": [
+        8,
+        19,
+        32,
+        27,
+        14
+      ],
+      "metro": 26,
+      "city": [
+        9,
+        8,
+        16,
+        43,
+        12,
+        5,
+        3,
+        4
+      ],
+      "premium": false,
+      "reason": "Telugu regional newspaper site suggests Andhra Pradesh/Telangana focus and Hyderabad-heavy metro distribution.",
+      "sources": [
+        [
+          "Publisher website (access blocked during research)",
+          "https://www.eenadu.net/"
+        ]
+      ],
+      "quality": "Low",
+      "note": "",
+      "geo_note": "National online access assumed; readership concentrated in Andhra Pradesh and Telangana, but no state-level share supplied."
+    }
+  ],
+  "held": [
+    {
+      "row": 14,
+      "reason": "BrowseHere is a browser utility with ad blocking; third-party web video is not its own video ad inventory. No verified direct ad SKU.",
+      "source": "https://play.google.com/store/apps/details?hl=en_IN&id=com.tcl.browser",
+      "raw": {
+        "property_name": "Browser TV Web - BrowseHere",
+        "type": "CTV",
+        "cpm_inr": 220,
+        "monthly_users": 3000000,
+        "row": 14
+      }
+    },
+    {
+      "row": 15,
+      "reason": "TCL Channel global FAST exists; India-specific ad availability not established by sources checked. Hold for seller confirmation.",
+      "source": "https://newsroom.cj.net/cj-enm-k-pop-fast-channel-tcl-xiaomi",
+      "raw": {
+        "property_name": "TCL CHANNEL",
+        "type": "CTV",
+        "cpm_inr": 220,
+        "monthly_users": 3500000,
+        "row": 15
+      }
+    },
+    {
+      "row": 16,
+      "reason": "Jio set-top box is hardware with overlapping JioTV+ access, not a verified standalone ad property.",
+      "source": "https://www.jio.com/jiohome/services/jio-set-top-box/",
+      "raw": {
+        "property_name": "Jio Setup Box",
+        "type": "CTV",
+        "cpm_inr": 165,
+        "monthly_users": 15000000,
+        "row": 16
+      }
+    },
+    {
+      "row": 20,
+      "reason": "MovieArk India storefront is visible but listed channels are largely US/global; India-specific rights and sellable reach not established. Hold, not a claim of no India users.",
+      "source": "https://play.google.com/store/apps/details?hl=en-IN&id=com.tcl.movieark",
+      "raw": {
+        "property_name": "MovieArk: Stream Movies & Live",
+        "type": "CTV",
+        "cpm_inr": 220,
+        "monthly_users": 1245600,
+        "row": 20
+      }
+    }
+  ],
+  "cities": [
+    "Mumbai",
+    "Delhi NCR",
+    "Bengaluru",
+    "Hyderabad",
+    "Chennai",
+    "Pune",
+    "Kolkata",
+    "Ahmedabad"
+  ],
+  "raw": [
+    {
+      "property_name": "JioHotstar",
+      "type": "OTT",
+      "cpm_inr": 155,
+      "monthly_users": 350000000,
+      "row": 1
+    },
+    {
+      "property_name": "DramaBox - Stream Drama Shorts",
+      "type": "OTT",
+      "cpm_inr": 155,
+      "monthly_users": 7350000,
+      "row": 2
+    },
+    {
+      "property_name": "Hindi News:Aaj Tak Live TV App",
+      "type": "OTT",
+      "cpm_inr": 110,
+      "monthly_users": 15000000,
+      "row": 3
+    },
+    {
+      "property_name": "ZEE5: Movies, TV Shows, Series",
+      "type": "OTT",
+      "cpm_inr": 180,
+      "monthly_users": 79000000,
+      "row": 4
+    },
+    {
+      "property_name": "Viki: Asian Dramas & Movies",
+      "type": "OTT",
+      "cpm_inr": 180,
+      "monthly_users": 800000,
+      "row": 5
+    },
+    {
+      "property_name": "JioTV+: LiveTV & OTTs",
+      "type": "OTT",
+      "cpm_inr": 155,
+      "monthly_users": 18000000,
+      "row": 6
+    },
+    {
+      "property_name": "Sun NXT - Live TV & Movies",
+      "type": "OTT",
+      "cpm_inr": 245,
+      "monthly_users": 12500000,
+      "row": 7
+    },
+    {
+      "property_name": "Plex: Find Movies & TV Shows",
+      "type": "OTT",
+      "cpm_inr": 265,
+      "monthly_users": 200000,
+      "row": 8
+    },
+    {
+      "property_name": "Soda Reels - Drama & show",
+      "type": "OTT",
+      "cpm_inr": 110,
+      "monthly_users": 150000,
+      "row": 9
+    },
+    {
+      "property_name": "Fun Drama - Watch Short Dramas",
+      "type": "OTT",
+      "cpm_inr": 155,
+      "monthly_users": 50000,
+      "row": 10
+    },
+    {
+      "property_name": "Coolita Channel",
+      "type": "CTV",
+      "cpm_inr": 205,
+      "monthly_users": 2000000,
+      "row": 11
+    },
+    {
+      "property_name": "JioHotstar",
+      "type": "CTV",
+      "cpm_inr": 220,
+      "monthly_users": 35000000,
+      "row": 12
+    },
+    {
+      "property_name": "Jiotv+",
+      "type": "CTV",
+      "cpm_inr": 165,
+      "monthly_users": 18000000,
+      "row": 13
+    },
+    {
+      "property_name": "Browser TV Web - BrowseHere",
+      "type": "CTV",
+      "cpm_inr": 220,
+      "monthly_users": 3000000,
+      "row": 14
+    },
+    {
+      "property_name": "TCL CHANNEL",
+      "type": "CTV",
+      "cpm_inr": 220,
+      "monthly_users": 3500000,
+      "row": 15
+    },
+    {
+      "property_name": "Jio Setup Box",
+      "type": "CTV",
+      "cpm_inr": 165,
+      "monthly_users": 15000000,
+      "row": 16
+    },
+    {
+      "property_name": "Xiaomi TV+: Watch Live TV",
+      "type": "CTV",
+      "cpm_inr": 245,
+      "monthly_users": 5846400,
+      "row": 17
+    },
+    {
+      "property_name": "SAMSUNG TV PLUS",
+      "type": "CTV",
+      "cpm_inr": 330,
+      "monthly_users": 8000000,
+      "row": 18
+    },
+    {
+      "property_name": "ZEE5: Movies, TV Shows, Series",
+      "type": "CTV",
+      "cpm_inr": 235,
+      "monthly_users": 7500000,
+      "row": 19
+    },
+    {
+      "property_name": "MovieArk: Stream Movies & Live",
+      "type": "CTV",
+      "cpm_inr": 220,
+      "monthly_users": 1245600,
+      "row": 20
+    },
+    {
+      "property_name": "moneycontrol.com",
+      "type": "Web",
+      "cpm_inr": 85,
+      "monthly_users": 44860000,
+      "row": 21
+    },
+    {
+      "property_name": "newsbytesapp.com",
+      "type": "Web",
+      "cpm_inr": 80,
+      "monthly_users": 15000000,
+      "row": 22
+    },
+    {
+      "property_name": "cricbuzz.com",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 60000000,
+      "row": 23
+    },
+    {
+      "property_name": "navbharattimes.indiatimes.com",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 40000000,
+      "row": 24
+    },
+    {
+      "property_name": "learncbse.in",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 10000000,
+      "row": 25
+    },
+    {
+      "property_name": "hindustantimes.com",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 60000000,
+      "row": 26
+    },
+    {
+      "property_name": "livehindustan.com",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 45000000,
+      "row": 27
+    },
+    {
+      "property_name": "jagran.com",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 50000000,
+      "row": 28
+    },
+    {
+      "property_name": "eenadu.net",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 20000000,
+      "row": 29
+    },
+    {
+      "property_name": "aajtak.in",
+      "type": "Web",
+      "cpm_inr": 70,
+      "monthly_users": 70000000,
+      "row": 30
+    }
+  ]
+};
+/* DATA_END */</script><script>
+const groups={gender:['Male','Female','Unknown'],age:['18–24','25–34','35–44','45–54','55+'],income:['Premium (₹1,00,000+)','Upper-Middle (₹60,000–99,999)','Middle (₹30,000–59,999)','Lower-Middle (₹15,000–29,999)','Value (under ₹15,000)']};
+const filterKeys=['platform','media','environment','geography','category','language','tier','affinity','gender','age','income'];
+const empty=()=>Object.fromEntries([...filterKeys.map(k=>[k,[]]),['floorMin',''],['floorMax',''],['cpmMax','']]);
+const active=(f,k)=>Array.isArray(f[k])?f[k].length>0:f[k]!=='';
+const intersects=(selected,values)=>!selected.length||selected.some(x=>values.includes(x));
+const share=(p,k,f)=>f[k].length?p[k].reduce((s,v,i)=>s+(f[k].includes(groups[k][i])?v:0),0)/100:1;
+const metroShare=(p,o)=>Math.min(65,p.metro+(o.environment==='CTV'&&p.offers.some(x=>x.environment!=='CTV')?12:0))/100;
+const onlyMetro=f=>f.geography.includes('Top 8 metros')&&!f.geography.includes('National');
+const brief=()=>({...empty(),media:['Video'],geography:['Top 8 metros'],language:['Hindi','English'],tier:['Premium video'],gender:['Female'],age:['25–34'],cpmMax:'250'});
+function allocate(total,weights){const sum=weights.reduce((a,b)=>a+b,0);if(!sum)return weights.map(()=>0);const exact=weights.map(v=>total*v/sum),out=exact.map(Math.floor);let rem=total-out.reduce((a,b)=>a+b,0);const order=exact.map((v,i)=>[i,v-out[i]]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);for(let i=0;i<rem;i++)out[order[i%order.length][0]]++;return out;}
+function breakdown(p,k,f,reach){const weights=p[k].map((v,i)=>!f[k].length||f[k].includes(groups[k][i])?v:0);return {percent:allocate(100,weights),counts:allocate(reach,weights)};}
+function evaluate(p,f){if(!['category','language','affinity'].every(k=>intersects(f[k],p[k])))return null;
+ const eligible=p.offers.filter(o=>intersects(f.platform,o.platform)&&intersects(f.media,o.media)&&intersects(f.environment,[o.environment])&&intersects(f.tier,[o.premium?'Premium video':'Other / unverified'])&&(f.floorMin===''||o.floor>=Number(f.floorMin))&&(f.floorMax===''||o.floor<=Number(f.floorMax))&&(f.cpmMax===''||o.cpm<Number(f.cpmMax)));
+ if(!eligible.length)return null;
+ const o=[...eligible].sort((a,b)=>a.cpm-b.cpm||b.mau-a.mau)[0];const factor=['gender','age','income'].reduce((x,k)=>x*share(p,k,f),1);const m=metroShare(p,o);const exact=o.mau*factor*(onlyMetro(f)?m:1);const reach=Math.min(o.mau,Math.max(1,Math.round(exact)));const metroCount=onlyMetro(f)?reach:Math.min(reach,Math.round(reach*m));return {p,o,eligible,reach,metros:allocate(metroCount,p.city),factor,m};}
+const results=(data,f)=>data.properties.map(p=>evaluate(p,f)).filter(Boolean);
+function relax(data,f){return Object.keys(f).filter(k=>active(f,k)).map(k=>({k,n:results(data,{...f,[k]:Array.isArray(f[k])?[]:''}).length})).sort((a,b)=>b.n-a.n);}
+if(typeof module!=='undefined')module.exports={groups,filterKeys,empty,active,intersects,share,metroShare,onlyMetro,brief,allocate,breakdown,evaluate,results,relax};
+
+</script><script>
+const $=id=>document.getElementById(id);const fmt=n=>Number(n).toLocaleString('en-IN');const money=n=>'₹'+fmt(n);const compact=n=>n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':fmt(n);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors=['#296cc2','#d06d37','#199b83','#8059b5','#d25388','#619243','#6379a9','#b25b51'];const labels={platform:'Platform',media:'Media type',environment:'Environment',geography:'Geography',category:'Content category',language:'Language',tier:'Inventory tier',affinity:'Affinity',gender:'Gender',age:'Age',income:'Household income',floorMin:'Floor minimum',floorMax:'Floor maximum',cpmMax:'Rate card CPM below'};
+const opts={platform:['Android','iOS','Web','CTV/Smart TV'],media:['Display','Video'],environment:['App','OTT','CTV','Web/mWeb'],geography:['National','Top 8 metros'],category:['Sports','News','Kids','Entertainment','Music','Regional','Finance','Lifestyle','Gaming','Education','Shopping','Utilities'],language:['Hindi','English','Tamil','Telugu','Kannada','Malayalam','Bengali','Marathi','Gujarati','Punjabi','Odia','Bhojpuri'],tier:['Premium video','Other / unverified'],affinity:[...new Set(DATA.properties.flatMap(p=>p.affinity))].sort(),...groups};
+let draft=empty(),applied=empty(),sort='reach',desc=true,short=new Set(),lastFocus=null,shown=[];
+const sortFields=[['reach','Filtered reach'],['india','India MAU proxy'],['cpm','Rate card CPM'],['floor','Floor CPM'],['metro','Metro share'],['impressions','Estimated impressions (budget)'],...Object.keys(groups).flatMap(k=>groups[k].flatMap((v,i)=>[[k+':'+i,v+' filtered share'],['base-'+k+':'+i,v+' base share']]))];
+$('sort').innerHTML=sortFields.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');$('sort').value=sort;
+function buildFilters(){for(const [id,keys] of [['inventory',filterKeys.slice(0,7)],['audience',filterKeys.slice(7)]]){$(id).innerHTML=keys.map(k=>`<details class="filter" id="filter-${k}"><summary>${labels[k]}</summary><div class="menu">${opts[k].map(v=>`<label><input type="checkbox" data-key="${k}" value="${esc(v)}">${esc(v)}</label>`).join('')}</div></details>`).join('');}document.querySelectorAll('.menu input').forEach(c=>c.onchange=()=>{const k=c.dataset.key;draft[k]=[...document.querySelectorAll(`input[data-key="${k}"]:checked`)].map(x=>x.value);syncSummaries();});document.querySelectorAll('.filter').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.filter').forEach(x=>{if(x!==d)x.open=false;});}));}
+function syncSummaries(){for(const k of filterKeys){const d=$('filter-'+k);d.classList.toggle('selected',draft[k].length>0);d.querySelector('summary').textContent=labels[k]+(draft[k].length?': '+draft[k].join(', '):'');d.querySelector('summary').title=draft[k].join(', ');} $('status').textContent=JSON.stringify(draft)!==JSON.stringify(applied)?'Changes not applied yet.':'';}
+function syncControls(){document.querySelectorAll('.menu input').forEach(c=>c.checked=draft[c.dataset.key].includes(c.value));for(const k of ['floorMin','floorMax','cpmMax'])$(k).value=draft[k];syncSummaries();}
+for(const k of ['floorMin','floorMax','cpmMax'])$(k).oninput=()=>{draft[k]=$(k).value;syncSummaries();};
+function apply(){if(['floorMin','floorMax','cpmMax'].some(k=>draft[k]!==''&&(!Number.isFinite(Number(draft[k]))||Number(draft[k])<0))||draft.floorMin!==''&&draft.floorMax!==''&&Number(draft.floorMin)>Number(draft.floorMax)){$('status').textContent='Enter a valid non-negative range (min ≤ max).';return;}applied=JSON.parse(JSON.stringify(draft));document.querySelectorAll('.filter').forEach(d=>d.open=false);syncSummaries();render();}
+$('apply').onclick=apply;$('clear').onclick=()=>{draft=empty();syncControls();apply();};$('preset').onclick=()=>{draft=brief();syncControls();apply();};$('sort').onchange=()=>{sort=$('sort').value;render();};$('direction').onclick=()=>{desc=!desc;render();};$('shortOnly').onchange=render;$('budget').oninput=render;
+function numeric(r,k){if(k==='reach')return r.reach;if(k==='india')return r.p.india;if(k==='metro')return r.m*100;if(k==='impressions')return Math.floor((Number($('budget').value)||0)/r.o.cpm*1000);if(k.includes(':')){const [g,i]=k.split(':');if(g.startsWith('base-'))return r.p[g.slice(5)][+i];return breakdown(r.p,g,applied,r.reach).percent[+i];}return r.o[k];}
+function sortBy(k){if(sort===k)desc=!desc;else{sort=k;desc=true;}render();}function head(k,name){return `<th class="num"><button data-sort="${k}">${name}${sort===k?(desc?' ↓':' ↑'):''}</button></th>`;}
+function metroBar(r){return `<div class="bar" title="${DATA.cities.map((c,i)=>c+': '+fmt(r.metros[i])).join(' · ')}">${r.metros.map((n,i)=>`<i style="width:${100*n/r.reach}%;background:${colors[i]}"></i>`).join('')}</div>`;}
+function render(){let all=results(DATA,applied);shown=all.filter(r=>!$('shortOnly').checked||short.has(r.p.id)).sort((a,b)=>(desc?-1:1)*(numeric(a,sort)-numeric(b,sort))||a.p.name.localeCompare(b.p.name));$('sort').value=sort;$('direction').textContent=desc?'↓ Descending':'↑ Ascending';$('shortCount').textContent=short.size;const avg=shown.length?shown.reduce((s,r)=>s+r.o.cpm,0)/shown.length:0;const total=shown.reduce((s,r)=>s+r.reach,0);$('metrics').innerHTML=`<div><strong>${shown.length}</strong><span>Matching properties${$('shortOnly').checked?' in shortlist':''}</span></div><div><strong>${shown.length?money(Math.round(avg*100)/100):'—'}</strong><span>Average rate card CPM (unweighted)</span></div><div><strong>${compact(total)}</strong><span>Combined filtered MAU · may overlap</span></div>`;const activeText=Object.keys(applied).filter(k=>active(applied,k)).map(k=>`${labels[k]}: ${Array.isArray(applied[k])?applied[k].join(' / '):applied[k]}`);$('active').innerHTML=activeText.length?'<p style="margin:10px 0 0">Applied: '+activeText.map(v=>`<span class="tag">${esc(v)}</span>`).join('')+'</p>':'';$('summary').textContent='One row per property; lowest eligible rate card offer shown. Select a property for alternative offers, source rows, audience splits and methods. '+(shown.length!==all.length?`${all.length} total matches before shortlist.`:'');$('legend').innerHTML=DATA.cities.map((c,i)=>`<span><i style="background:${colors[i]}"></i>${c}</span>`).join('')+'<span>Grey = outside metros</span>';
+if(!shown.length){let rel=relax(DATA,applied),best=rel[0];$('result').innerHTML=`<div class="empty"><h2>No matching properties</h2><p>${all.length&&$('shortOnly').checked?'Turn off Shortlist only.':best&&best.n?`Loosen ${labels[best.k]} to recover ${best.n} properties.`:best?'No single filter change restores results. Try clearing '+rel.slice(0,2).map(x=>labels[x.k]).join(' and ')+'.':'No inventory available.'}</p>${best&&best.n?`<button class="btn" id="loosen">Remove ${labels[best.k]}</button>`:''}</div>`;if($('loosen'))$('loosen').onclick=()=>{draft={...JSON.parse(JSON.stringify(applied)),[best.k]:Array.isArray(applied[best.k])?[]:''};syncControls();apply();};return;}
+let metric=sort.includes(':')||sort==='metro'?sort:'base-gender:1',metricName=sortFields.find(x=>x[0]===metric)[1];let budget=Number($('budget').value);let hasBudget=$('budget').value!==''&&budget>=0;
+$('result').innerHTML=`<table><thead><tr><th>Save</th><th>Property / confidence</th><th>Offer / media</th>${head('reach','Filtered reach')}${head('india','India MAU proxy')}${head('cpm','CPM')}${head('floor','Floor')}${head(metric,esc(metricName))}<th>Languages</th>${hasBudget?head('impressions','Est. impressions'):''}</tr></thead><tbody>${shown.map(r=>`<tr><td><input type="checkbox" class="save" aria-label="Shortlist ${esc(r.p.name)}" data-id="${r.p.id}" ${short.has(r.p.id)?'checked':''}></td><td><button class="name" data-id="${r.p.id}">${esc(r.p.name)}</button><br><small>Audience est. · Low${r.p.raw.length>1?' · merged':''}</small>${r.o.outlier?'<br><span class="warn">Rate outlier · verify quote</span>':''}${r.p.quality==='Low'?'<br><span class="warn">Inventory unverified</span>':''}</td><td>${r.o.environment}<br><small>${r.o.media.join(', ')}${r.o.premium?' · Premium proxy':''}</small></td><td class="num"><b>${compact(r.reach)}</b>${metroBar(r)}<small>${(100*r.reach/r.p.india).toFixed(2)}% of India</small></td><td class="num">${compact(r.p.india)}</td><td class="num">${money(r.o.cpm)}</td><td class="num">${money(r.o.floor)}</td><td class="num">${numeric(r,metric).toFixed(0)}%</td><td>${esc(r.p.language.slice(0,3).join(', '))}${r.p.language.length>3?' +'+(r.p.language.length-3):''}</td>${hasBudget?`<td class="num">${fmt(Math.floor(budget/r.o.cpm*1000))}</td>`:''}</tr>`).join('')}</tbody></table>`;
+ document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>sortBy(b.dataset.sort));document.querySelectorAll('.name').forEach(b=>b.onclick=()=>openProperty(+b.dataset.id));document.querySelectorAll('.save').forEach(c=>c.onchange=()=>{c.checked?short.add(+c.dataset.id):short.delete(+c.dataset.id);render();});}
+function openDrawer(title,html){lastFocus=document.activeElement;$('drawerTitle').textContent=title;$('drawerBody').innerHTML=html;$('drawer').inert=false;$('drawer').classList.add('open');$('overlay').classList.add('open');document.body.style.overflow='hidden';$('drawer').scrollTop=0;$('close').focus();}function closeDrawer(){$('drawer').classList.remove('open');$('overlay').classList.remove('open');$('drawer').inert=true;document.body.style.overflow='';lastFocus?.focus();}$('close').onclick=closeDrawer;$('overlay').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();if(e.key==='Tab'&&$('drawer').classList.contains('open')){const f=[...$('drawer').querySelectorAll('button,a,input,summary')];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}}});
+const field=(name,value,method)=>`<tr><th scope="row">${name}</th><td>${esc(value)}</td><td>${esc(method)}</td></tr>`;
+function openProperty(id){const r=shown.find(x=>x.p.id===id);if(!r)return;const {p,o}=r;let audience=Object.keys(groups).map(k=>{const d=breakdown(p,k,applied,r.reach);return `<h3>${labels[k]} · Estimated / Low</h3><table><thead><tr><th>Segment</th><th class="num">Base share</th><th class="num">Filtered share</th><th class="num">Users</th></tr></thead><tbody>${groups[k].map((v,i)=>`<tr><td>${esc(v)}<div class="mini"><i style="width:${d.percent[i]}%"></i></div></td><td class="num">${p[k][i]}%</td><td class="num">${d.percent[i]}%</td><td class="num">${fmt(d.counts[i])}</td></tr>`).join('')}<tr><th>Total</th><th class="num">100%</th><th class="num">100%</th><th class="num">${fmt(r.reach)}</th></tr></tbody></table>`}).join('');let quality=p.quality;openDrawer(p.name,`<div class="metrics" style="margin-top:16px"><div><strong>${fmt(r.reach)}</strong><span>Filtered MAU estimate · Low</span></div><div><strong>${fmt(p.india)}</strong><span>India MAU proxy · Low</span></div></div><p>Selected offer: <b>${o.environment} · ${money(o.cpm)} CPM</b> · offer MAU ${fmt(o.mau)}.</p>${p.note?`<p class="notice">${esc(p.note)}</p>`:''}<h3>Inventory and provenance</h3><table><thead><tr><th>Field</th><th>Value</th><th>Status · method · confidence</th></tr></thead><tbody>${field('Property',p.name,'Known / High: canonical name from sample and publisher identity')}${field('Platform',o.platform.join(', '),`Estimated / ${quality}: device and source-offer mapping; actual ad placement requires confirmation`)}${field('Media type',o.media.join(', '),`Estimated / ${quality}: content format and likely ad format; not a verified rate card SKU`)}${field('Environment',o.environment,'Estimated / Medium: sample type mapped to taxonomy; corrections for Aaj Tak and JioTV+')}${field('Geography','National; Top 8 metros',`Estimated / Low: ${p.geo_note}`)}${field('Content category',p.category.join(', '),`Estimated / ${quality}: editorial catalog or site theme`)}${field('Language',p.language.join(', '),`Estimated / ${quality}: publisher language catalog or content/subtitle proxy; not verified ad-language targeting`)}${field('Rate card CPM',money(o.cpm),'Known / High for sample transcription; actual price unverified'+(o.outlier?'; IQR outlier, quote required':''))}${field('Floor CPM',money(o.floor),'Estimated / Low: floor(80% × sample CPM); indicative only')}${field('Tier',o.premium?'Premium video':'Other / unverified','Estimated / Medium: curated established long-form OTT or manufacturer FAST proxy; placement quality not verified')}${field('Affinity',p.affinity.join(', '),'Estimated / Low: content-context fit, not observed user interests')}${field('India MAU',fmt(p.india),'Estimated / Low: max source MAU, avoids summing duplicate/device overlap; sample not verified')}${field('Metro share',(r.m*100).toFixed(0)+'%','Estimated / Low: property profile plus 12 points for separate CTV offer, capped at 65%')}${field('Filtered reach',fmt(r.reach),'Estimated / Low: offer MAU × metro if selected × selected gender × age × income; rounded, positive minimum')}</tbody></table><h3>All priced offers</h3><table><tr><th>Environment</th><th>Platforms</th><th>CPM / floor</th><th>Offer MAU</th></tr>${p.offers.map(x=>`<tr><td>${x.environment}${x===o?' (selected)':''}</td><td>${x.platform.join(', ')}</td><td>${money(x.cpm)} / ${money(x.floor)}${x.outlier?' · outlier':''}</td><td>${fmt(x.mau)}</td></tr>`).join('')}</table><h3>Metro reach · Estimated / Low</h3>${metroBar(r)}<table><tr><th>Metro</th><th class="num">Filtered users</th></tr>${DATA.cities.map((c,i)=>`<tr><td>${c}</td><td class="num">${fmt(r.metros[i])}</td></tr>`).join('')}<tr><th>Metro subtotal</th><th class="num">${fmt(r.metros.reduce((a,b)=>a+b,0))}</th></tr><tr><td>Outside metros</td><td class="num">${fmt(r.reach-r.metros.reduce((a,b)=>a+b,0))}</td></tr></table>${audience}<h3>Why these estimates?</h3><p>${esc(p.reason)}</p><p>Gender, age and household income: property-specific editorial judgement, not survey data. Adult-only age bands are normalized to 100% because the brief does not provide under-18 shares. Cross-filter independence is assumed. Affinity, language and category do not reduce reach numerically because there are no audience proportions for those tags.</p><h3>Original sample rows</h3><table><tr><th>Row</th><th>Name / type</th><th>CPM</th><th>MAU</th></tr>${p.raw.map(x=>`<tr><td>${x.row}</td><td>${esc(x.property_name)} / ${x.type}</td><td>${money(x.cpm_inr)}</td><td>${fmt(x.monthly_users)}</td></tr>`).join('')}</table><h3>Evidence and reference links</h3><p class="muted">Product evidence supports identity, catalog or availability, not measured audience splits or prices.</p><div class="source-list">${p.sources.map(([n,u])=>`<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a></p>`).join('')}</div>`);}
+$('auditBtn').onclick=()=>openDrawer('Data quality & methodology',`<h3>Source reconciliation</h3><p>30 source rows → 22 explorer properties + 4 held rows; four repeated-brand rows merged. No missing values or non-positive rates/MAU in this actual CSV. Raw rows preserved.</p><table><tr><th>Held row</th><th>Reason and evidence</th></tr>${DATA.held.map(q=>`<tr><td>${esc(q.raw.property_name)}<br>${q.raw.type} · ${money(q.raw.cpm_inr)} · ${fmt(q.raw.monthly_users)}</td><td>${esc(q.reason)} <a href="${esc(q.source)}" target="_blank" rel="noopener">Source</a></td></tr>`).join('')}</table><h3>Price checks</h3><p>Per original type: 1.5×IQR fences (inclusive quartiles); OTT upper ₹217.50, CTV lower ₹175 and upper ₹265; OTT lower ₹117.50. Web IQR=0, so no IQR flag; ₹80–85 manually reviewed as modest versus ₹70. Sun NXT ₹245, Plex ₹265 and Samsung TV Plus ₹330 are high outliers; Aaj Tak app ₹110, Soda Reels ₹110 and JioTV+ CTV ₹165 are low outliers (Jio set-top box ₹165 also flagged but held). Retained at supplied price with visible quote-required flag rather than inventing a rate. Floor = floor(0.8 × CPM), a low-confidence negotiation proxy.</p><h3>Matching and reach</h3><p>OR within each filter; AND across filters. Platform, environment, media, premium tier and price must match the same offer. Cheapest qualifying offer selected; multiple offer MAUs not summed. India MAU = max source row MAU (conservative proxy, not deduplicated measurement). National includes metros, so selecting both gives National. Metro share estimated by property, city weights normalized; CTV offer of a mixed property gets +12 percentage points, cap 65%. No state-wide estimates supplied because no reliable split is available.</p><p>Reach = selected offer MAU × metro share if applicable × sum of selected gender shares × sum of selected age shares × sum of selected income shares. Empty demographic filter = 100%. Round to nearest user with positive minimum. Demographic counts use largest-remainder rounding; each split sums exactly to reach. Filtered shares are renormalized after selections. Language, category and affinity are contextual eligibility, not demographic coverage. No city-level demographics supplied.</p><h3>Premium and test brief</h3><p>Premium video = established curated long-form OTT (JioHotstar, ZEE5, Sun NXT) or curated manufacturer FAST (Xiaomi TV+, Samsung TV Plus); not a measured quality score. JioTV+ is an aggregator and separate ad rights need verification. Hindi and English are OR as required; rate card CPM strictly below ₹250. A premium flag does not guarantee ad supply, completion rates or brand safety.</p><h3>Confidence</h3><p>High: direct transcription or verified identity. Medium: credible public product evidence plus inference. Low: planning assumptions, unverified audience, language catalogue, offer rights or geography. No demographic estimate is claimed to be a public benchmark. See each detail drawer.</p><p>Public context: <a href="https://www.iamai.in/knowledge-centre/internet-in-india-2024-kantar-iamai" target="_blank" rel="noopener">IAMAI–Kantar Internet in India</a> (rural and urban audience context); <a href="https://www.jiostar.com/news/jiostar-launches-connected-tv-playbook-to-decode-indias-premium-living-room-audiences/" target="_blank" rel="noopener">JioStar CTV playbook</a> (shared-screen and premium context). These inform direction only.</p>`);
+$('export').onclick=()=>{const columns=['Property','Selected environment','Platform','Media','Rate card CPM INR','Floor CPM INR','India MAU proxy','Offer MAU','Filtered MAU estimate','Metro MAU estimate','Language','Audience confidence','Outlier','Inventory confidence','Active filters',...Object.keys(groups).flatMap(k=>groups[k].flatMap(v=>[v+' filtered share %',v+' filtered users']))];const rows=shown.map(r=>[r.p.name,r.o.environment,r.o.platform.join('; '),r.o.media.join('; '),r.o.cpm,r.o.floor,r.p.india,r.o.mau,r.reach,r.metros.reduce((a,b)=>a+b,0),r.p.language.join('; '),'Low',r.o.outlier?'Verify quote':'No',r.p.quality,JSON.stringify(applied),...Object.keys(groups).flatMap(k=>{const b=breakdown(r.p,k,applied,r.reach);return b.percent.flatMap((v,i)=>[v,b.counts[i]]);})]);const csv=[columns,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='spendoptix-inventory.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+buildFilters();syncControls();render();
+</script></body></html>
